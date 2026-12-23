@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu key</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-content: center; gap: 24px;
+    padding: 24px; text-align: center; background: #1d4ed8; color: #fff;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
+  }
+  h1 { font-size: 2rem; }
+  .key {
+    background: #fff; color: #172554; border: 4px dashed #facc15;
+    border-radius: 12px; padding: 20px 32px;
+    font: bold 2.2rem Consolas, monospace; user-select: all;
+  }
+  button {
+    background: #facc15; color: #172554; border: 0; border-radius: 10px;
+    padding: 14px; font: bold 1.1rem inherit; cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  p { font-size: 1.2rem; }
+</style>
+</head>
+<body>
+  <h1>Aquí está tu key</h1>
+  <div class="key" id="key">papas1809</div>
+  <button id="copiar">Copiar key</button>
+  <p>¿Podrías dar like y seguirme, por favor? 🙏</p>
+
+<script>
+  const boton = document.getElementById("copiar");
+  boton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("key").textContent);
+      boton.textContent = "¡Key copiada!";
+    } catch (e) {
+      boton.textContent = "Selecciona la key y cópiala";
+    }
+  });
+</script>
+</body>
+</html>
